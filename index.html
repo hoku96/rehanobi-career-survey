@@ -1,0 +1,714 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-DcXQQC5KmUgXjHXUKTnbmz3Es9blwTcBC23m+Jyqo8s='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data:; connect-src https://script.google.com/macros/s/AKfycbx_ZzybxGpzX4teB8HLx00tMzwf3peLmmNLc7AfX6l5YiNTHI2ruCxuDS16Q0jMqiv4/exec https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="format-detection" content="telephone=no">
+<title>キャリア面談の事前アンケート｜リハノビキャリア</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&amp;display=swap">
+<style>
+/* リハノビキャリア LP（/career/）と同じ色・書体・角丸・影を使う。新しい色は足さない */
+:root{--navy:#16233b;--green:#016e79;--deep:#024b53;--amber:#d98e32;--amber-d:#a96a1e;--line:#d9e7e9;--outer:#e9f0f1;--tint:#e6f2f3;--pale:#f6fafa;--text:#3d4757;--mute:#5f6b78;--edge:#7d8694;--err:#b3261e}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:76px}
+body{margin:0;background:var(--outer);color:var(--text);font-family:"Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",sans-serif;font-size:16px;line-height:1.75;overflow-wrap:anywhere}
+.seg body{word-break:keep-all}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.hd{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line)}
+.in{max-width:560px;margin:0 auto;padding:6px 20px;min-height:52px;display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:8px;color:var(--deep);font-weight:700;font-size:16px;letter-spacing:.02em}
+.count{font-size:14px;color:var(--mute);font-weight:500;font-variant-numeric:tabular-nums}
+.bar{height:4px;background:var(--tint)}
+.bar i{display:block;height:100%;width:0;background:var(--green);transition:width .3s}
+.lp{max-width:560px;min-height:calc(100vh - 170px);margin:0 auto;background:#fff;box-shadow:0 0 40px #16233b14}
+.pad,.view{padding:32px 20px 48px}
+h1,h2,h3{color:var(--navy);line-height:1.45;margin:0;text-wrap:balance}
+a{color:var(--green)}
+h1{font-size:24px;font-weight:900}
+h1:focus{outline:0}
+.thx{font-size:16px;font-weight:700;line-height:1.75}
+.lead{margin:12px 0 0;font-size:16px}
+.note{margin:8px 0 0;font-size:16px;color:var(--mute)}
+/* 開始画面 */
+.hero{margin:-32px -20px 0;padding:32px 20px 28px;background:var(--tint)}
+.hero h1{font-size:24px}
+.hero .lead{margin-top:18px}
+.facts{display:grid;grid-template-columns:auto 1fr;gap:10px 16px;margin:24px 0 0;padding:0;font-size:16px;line-height:1.6}
+.facts dt{font-weight:700;color:var(--deep)}
+.facts dd{margin:0}
+.mins{margin:24px 0 0;font-size:18px;font-weight:900;color:var(--deep)}
+.useh{margin:16px 0 0;font-size:18px}
+.use{margin:4px 0 0;padding:0;list-style:none;font-size:16px;line-height:1.65}
+.use li{position:relative;padding:3px 0 3px 18px}
+.use li:before{content:"";position:absolute;left:2px;top:.78em;width:7px;height:7px;border-radius:50%;background:var(--green)}
+.agree{margin:20px 0 0;font-size:16px;color:var(--mute)}
+.btn.full{margin-top:12px}
+/* 設問 */
+.q{border:0;margin:0;padding:26px 0 0;min-width:0}
+.q+.q{border-top:1px solid var(--line);margin-top:26px}
+.q legend,.q .lg{padding:0;display:block;width:100%;font-weight:700;color:var(--navy);font-size:18px;line-height:1.55;float:left}
+.q legend,.q .lg{margin:0 0 2px}
+.q legend:not(:has(+.help)),.q .lg:not(:has(+.help)){margin-bottom:12px}
+.q legend+*,.q .lg+*{clear:both}
+.q legend+*:not(.grp),.q .lg+*{margin-top:0}
+.tag{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:4px;font-size:14px;font-weight:700;vertical-align:.1em;background:var(--tint);color:var(--deep)}
+.tag.req{background:var(--navy);color:#fff}
+.help{margin:4px 0 0;font-size:16px;color:var(--mute)}
+.opts{display:grid;gap:8px;margin-top:14px}
+.opts.compact{grid-template-columns:1fr 1fr}
+.compact .op{padding:9px 10px;gap:9px;font-size:16px;line-height:1.4}
+.compact .mk{width:18px;height:18px}
+.compact .op:has(input:checked) .mk:after{left:4px;top:0}
+.grp{margin:20px 0 0;font-size:16px;font-weight:700;color:var(--green)}
+.grp+.opts{margin-top:8px}
+.op{position:relative;display:flex;align-items:center;gap:12px;min-height:50px;padding:9px 14px;border:1.5px solid var(--line);border-radius:8px;background:#fff;cursor:pointer;line-height:1.5}
+.op input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.mk{flex:none;width:20px;height:20px;border:2px solid var(--edge);border-radius:50%;background:#fff;position:relative}
+.op.m .mk{border-radius:5px}
+.op:has(input:checked){border-color:var(--green);background:var(--tint);color:var(--navy);font-weight:700}
+.op:has(input:checked) .mk{background:var(--green);border-color:var(--green)}
+.op:has(input:checked) .mk:after{content:"";position:absolute;left:5px;top:1px;width:5px;height:10px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
+.op:has(input:disabled){opacity:.5;cursor:default}
+.op:has(input:focus-visible),.pt:has(input:focus-visible),button:focus-visible,a:focus-visible,.tx:focus-visible{outline:3px solid var(--deep);outline-offset:2px}
+.tx{width:100%;min-height:50px;margin-top:12px;padding:11px 14px;border:1.5px solid var(--edge);border-radius:8px;background:#fff;color:var(--navy);font:inherit;font-size:16px}
+textarea.tx{min-height:140px;resize:vertical}
+select.tx{appearance:auto}
+.unit{display:flex;align-items:center;gap:10px}
+.unit .tx{max-width:150px}
+.unit span{margin-top:12px}
+.other{margin-top:8px}
+.left{margin:10px 0 0;font-size:16px;font-weight:700;color:var(--deep)}
+.clear{display:inline-block;margin-top:8px;min-height:44px;padding:0 4px;border:0;background:none;color:var(--green);font:inherit;font-size:16px;text-decoration:underline;cursor:pointer}
+/* 5段階 */
+.sc{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:14px}
+.pt{position:relative;display:flex;align-items:center;justify-content:center;min-height:52px;border:1.5px solid var(--line);border-radius:8px;cursor:pointer;font-weight:700;color:var(--mute);font-variant-numeric:tabular-nums}
+.pt input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.pt:has(input:checked){background:var(--green);border-color:var(--green);color:#fff}
+.ends{display:flex;justify-content:space-between;gap:12px;margin-top:4px;font-size:16px;color:var(--mute)}
+.under{display:flex;justify-content:space-between;align-items:center;min-height:28px}
+.under .clear{margin:0}
+.now{margin:0;font-size:16px;font-weight:700;color:var(--deep)}
+.naop{margin-top:8px}
+.q .e{margin:10px 0 0;color:var(--err);font-size:16px;font-weight:700}
+.q.bad .tx{border-color:var(--err)}
+.q.bad legend:before,.q.bad .lg:before{content:"要確認 ";color:var(--err);font-size:16px}
+.sum{margin:20px 0 0;padding:12px 14px;border:2px solid var(--err);border-radius:8px;color:var(--err);font-weight:700;font-size:16px}
+/* 同意・確認・完了 */
+.box{margin:24px 0 0;padding:18px;border-radius:8px;background:var(--pale);border:1px solid var(--line);font-size:16px}
+.box p{margin:0}.box p+p{margin-top:8px}
+.con{align-items:flex-start;padding:14px}
+.con .mk{margin-top:3px}
+.con small{display:block;font-size:16px;font-weight:400;color:var(--mute);margin-top:2px}
+.con b{font-weight:700;color:var(--navy)}
+.rv{margin-top:32px}
+.rv .top{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:2px solid var(--deep)}
+.rv h2{font-size:18px}
+.rv dl{margin:0}
+.rv div.r{padding:12px 0;border-bottom:1px solid var(--line)}
+.rv dt{font-size:16px;color:var(--mute)}
+.rv dd{margin:2px 0 0;color:var(--navy);font-weight:500;white-space:pre-line}
+.rv dd.none{color:var(--mute);font-weight:400}
+/* ボタン */
+.nav{display:flex;gap:10px;margin-top:40px}
+.btn{flex:1;min-height:56px;padding:12px;border:0;border-radius:8px;font:inherit;font-size:16px;font-weight:700;cursor:pointer;text-align:center}
+.next{flex:2;background:var(--green);color:#fff}
+.back{background:var(--tint);color:var(--deep)}
+.cta{flex:2;background:var(--amber);color:var(--navy);font-weight:900;box-shadow:0 4px var(--amber-d)}
+.cta:active{transform:translateY(3px);box-shadow:0 1px var(--amber-d)}
+.btn:disabled{opacity:.6;cursor:default;box-shadow:none}
+.full{width:100%;margin-top:32px}
+.ft{max-width:560px;margin:0 auto;padding:22px 20px 30px;background:var(--navy);color:#c3cfdd;text-align:center;font-size:14px}
+.ft p{margin:0}
+.ft a{display:inline-block;min-height:44px;line-height:44px;margin:0 10px;color:#fff}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+@media (max-width:359px){.opts.compact{grid-template-columns:1fr}.in,.view{padding-left:16px;padding-right:16px}.hero{margin-left:-16px;margin-right:-16px;padding-left:16px;padding-right:16px}}
+@media (min-width:768px){.view{padding:48px 44px 64px}.hero{margin:-48px -44px 0;padding:64px 44px 48px}.in{padding-left:44px;padding-right:44px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media (forced-colors:active){.op:has(input:checked),.pt:has(input:checked){outline:3px solid Highlight}}
+</style>
+</head>
+<body>
+<header class="hd">
+  <div class="in">
+    <span class="brand"><img src="data:image/png;base64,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" width="30" height="30" alt=""><span>リハノビキャリア</span></span>
+    <span class="count" id="count"></span>
+  </div>
+  <div class="bar" id="bar" role="progressbar" aria-label="回答の進み具合" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" hidden><i></i></div>
+</header>
+<main class="lp" id="app"><noscript><p class="pad">このページを使うには、ブラウザの設定で JavaScript を有効にしてください。</p></noscript></main>
+<footer class="ft">
+  <p>運営：株式会社BEPRIDE</p>
+  <p>有料職業紹介事業 許可番号 14-ユ-302337</p>
+</footer>
+<div class="sr" id="live" aria-live="polite"></div>
+<script>
+
+var SURVEY_SCHEMA = (function () {
+  var PREFER_NOT = { id: 'prefer_not', label: '答えない', status: 'PREFER_NOT' };
+  var AGREE = ['全くそう思わない', 'あまりそう思わない', 'どちらともいえない', 'ややそう思う', '非常にそう思う'];
+  function o(id, label, extra) { var x = { id: id, label: label }; Object.keys(extra || {}).forEach(function (k) { x[k] = extra[k]; }); return x; }
+  function scale(id, label, purpose) { return { id: id, type: 'scale', label: label, labels: AGREE, required: true, purpose: purpose }; }
+  function single(id, label, purpose, options, extra) { var q = { id: id, type: 'single', label: label, required: true, purpose: purpose, options: options }; Object.keys(extra || {}).forEach(function (k) { q[k] = extra[k]; }); return q; }
+  function multi3(id, label, purpose, options, extra) { var q = single(id, label + '（3つまで）', purpose, options, extra); q.type = 'multi'; q.max = 3; return q; }
+  var WORKING = { q: 'employment_status', in: ['working', 'on_leave'] };
+  var NOT_STUDENT = { q: 'employment_status', notIn: ['student'] };
+  return {
+    type: 'pre_interview',
+    version: '1.2.0',
+    consentVersion: '2026-12-01-3',
+    consents: [
+      { id: 'consent_service', required: true, label: '面談の準備・実施とご連絡' },
+      { id: 'consent_analysis', required: true, label: 'サービスの改善と統計の分析' },
+      { id: 'consent_publication', required: true, label: '個人が特定されない集計の公開' },
+      { id: 'consent_followup', required: true, label: '面談後の振り返りのご連絡' }
+    ],
+    sections: [
+      { id: 'about', title: 'あなたについて', lead: 'まずは、あなたのことを少し教えてください。', questions: [
+        { id: 'name', type: 'text', label: 'お名前', required: true, maxLen: 40, pii: true, autocomplete: 'name', purpose: '' },
+        { id: 'phone', type: 'tel', label: '電話番号', help: '面談のご連絡に使います。ハイフンはなくても大丈夫です。', required: true, maxLen: 30, pii: true, autocomplete: 'tel', purpose: '' },
+        { id: 'email', type: 'email', label: 'メールアドレス', help: '面談のご予約に使ったものと同じにしてください。', required: true, maxLen: 120, pii: true, autocomplete: 'email', purpose: '' },
+        single('profession_primary', '職種', '', [o('pt', '理学療法士'), o('ot', '作業療法士'), o('st', '言語聴覚士'), o('nurse', '看護師'), o('other_medical', 'その他の医療・福祉職'), o('non_medical', 'それ以外')], { compact: true, help: '学生の方は、目指している職種を選んでください。' }),
+        single('employment_status', '現在の状況', '', [o('working', '就業中'), o('on_leave', '休職・休業中'), o('unemployed', '離職中'), o('student', '学生')], { compact: true }),
+        single('age_band', '年齢', '', [o('a24', '24歳以下'), o('a25_29', '25〜29歳'), o('a30_34', '30〜34歳'), o('a35_39', '35〜39歳'), o('a40_49', '40代'), o('a50', '50歳以上')], { compact: true }),
+        single('experience_band', '実際に働いた年数', '', [o('y0_2', '3年未満'), o('y3_5', '3〜5年'), o('y6_9', '6〜9年'), o('y10', '10年以上')], { compact: true, showIf: NOT_STUDENT })
+      ] },
+      { id: 'now', title: '今のこと', lead: 'お仕事と、気になっていることを教えてください。', questions: [
+        single('workplace_type', '勤務先', '', [o('hospital', '病院'), o('clinic', 'クリニック'), o('home_visit', '訪問リハ・看護'), o('day_service', '通所'), o('residential', '入所施設'), o('company', '一般企業'), o('freelance', '個人事業・フリーランス'), o('other', 'その他')], { compact: true, showIf: WORKING }),
+        single('annual_income_band', 'だいたいの年収（税引き前）', '', [o('b000_300', '300万円未満'), o('b300_350', '300〜350万円'), o('b350_400', '350〜400万円'), o('b400_450', '400〜450万円'), o('b450_500', '450〜500万円'), o('b500_600', '500〜600万円'), o('b600_', '600万円以上'), PREFER_NOT], { compact: true, showIf: WORKING, help: '賞与を含み、副業は除きます。「300〜350」は、300以上350未満です。' }),
+        multi3('concern', '気になっていること', '', [o('salary', '給与・昇給'), o('hours', '休日・労働時間・生活との両立'), o('burden', '体や心の負担'), o('relationships', '職場の人間関係'), o('growth', '成長・専門性'), o('strengths', '強みや、やりたいことがわからない'), o('future', '将来のキャリアの不安'), o('options', '医療以外を含む選択肢を知りたい'), o('none', '特に悩みはない', { exclusive: true })])
+      ] },
+      { id: 'future', title: 'これからのこと', lead: '今の職場で続けることも、大切な選択肢です。', questions: [
+        multi3('ideal_direction', '理想に近い働き方', '', [o('stay', '今の職場で続ける'), o('specialty', '専門性を高める'), o('management', '管理職・教育に進む'), o('other_workplace', '別の職場で、今の職種を続ける'), o('other_industry', '企業や、異業種で働く'), o('side_job', '本業と副業を両立する'), o('independent', '独立・フリーランス'), o('undecided', 'まだ決まっていない', { exclusive: true })]),
+        single('career_intention', '転職について', '', [o('not_considering', '今は考えていない'), o('vaguely', '漠然と考えている'), o('gathering', '情報を集めている'), o('considering', '具体的に検討している'), o('active', '転職活動をしている'), PREFER_NOT]),
+        { id: 'value', type: 'multi', label: '大切にしたいこと（3つまで）', required: true, max: 3, compact: true, purpose: '', options: [o('income', '収入'), o('stability', '安定'), o('free_time', '休日・自由時間'), o('family', '家族との時間'), o('fulfillment', 'やりがい'), o('growth', '成長・専門性'), o('relationships', '人間関係'), o('flexibility', '働き方の自由'), o('challenge', '新しい挑戦'), o('authenticity', '自分らしさ')] }
+      ] },
+      { id: 'self', title: '今の気持ち', lead: '今の気持ちに、最も近いものを選んでください。', note: '点数や診断ではありません。', questions: [
+        scale('career_self_awareness', '自分自身の強みを理解している', ''),
+        scale('career_clarity', '自分が目指したいキャリアが明確になっている', ''),
+        scale('career_options', '自分には複数のキャリアの選択肢があると感じている', ''),
+        scale('career_confidence', '自分の理想とするキャリアを実現できる自信がある', ''),
+        scale('career_action', '理想のキャリアに向けて具体的な行動ができている', ''),
+        multi3('purpose', '面談でしたいこと', '', [o('listen', 'まずは話を聞いてほしい'), o('organize', '強みや考えを整理したい'), o('stay_better', '今の職場でできることを考えたい'), o('options', '選択肢を知りたい'), o('job_change', '転職について相談したい'), o('income', '収入を上げる方法を知りたい'), o('action_plan', '次の一歩を決めたい')])
+      ] }
+    ]
+  };
+})();
+var SurveyCore = (function () {
+  var S = { SKIPPED: 'SKIPPED', PREFER_NOT: 'PREFER_NOT', UNKNOWN: 'UNKNOWN', NOT_APPLICABLE: 'NOT_APPLICABLE', HIDDEN: 'HIDDEN' };
+  var OTHER_MAX = 100;
+  var MODES = ['amount', 'band', 'unknown', 'prefer_not'];
+  function has(o, k) { return Object.prototype.hasOwnProperty.call(o, k); }
+  function list(schema) {
+    var out = [];
+    schema.sections.forEach(function (s) { s.questions.forEach(function (q) { out.push({ q: q, s: s }); }); });
+    return out;
+  }
+  function empty(v) { return v === undefined || v === null || v === '' || (Array.isArray(v) && v.length === 0); }
+  function opt(q, id) { return (q.options || []).filter(function (o) { return o.id === id; })[0] || null; }
+  function otherOpt(q) { return (q.options || []).filter(function (o) { return o.other; })[0] || null; }
+  function find(schema, id) { var h = list(schema).filter(function (x) { return x.q.id === id; })[0]; return h ? h.q : null; }
+  function test(c, a) {
+    if (!c) return true;
+    var v = a[c.q];
+    if (c.in) return !empty(v) && c.in.indexOf(v) >= 0;
+    if (c.notIn) return empty(v) || c.notIn.indexOf(v) < 0;
+    return true;
+  }
+  function primaryOptions(schema, q, a) {
+    var from = find(schema, q.from), v = a[q.from];
+    if (!Array.isArray(v)) return [];
+    return from.options.filter(function (o) { return !o.exclusive && v.indexOf(o.id) >= 0; });
+  }
+  function visible(schema, q, s, a) {
+    if (!test(s.showIf, a) || !test(q.showIf, a)) return false;
+    if (q.type === 'primary') return primaryOptions(schema, q, a).length >= 2;
+    return true;
+  }
+  function visibleSections(schema, a) {
+    var c = clean(schema, a);
+    return schema.sections.filter(function (s) { return s.questions.some(function (q) { return visible(schema, q, s, c); }); });
+  }
+  function clean(schema, answers) {
+    var out = {};
+    list(schema).forEach(function (x) {
+      var q = x.q, v = answers[q.id];
+      if (!visible(schema, q, x.s, out) || empty(v)) return;
+      if (q.type === 'primary' && !primaryOptions(schema, q, out).some(function (o) { return o.id === v; })) return;
+      out[q.id] = typeof v === 'string' ? tidy(v, q.type !== 'longtext') : v;
+      if (q.type === 'tel' && typeof out[q.id] === 'string') out[q.id] = telTidy(out[q.id]);
+      if (empty(out[q.id])) { delete out[q.id]; return; }
+      var oo = otherOpt(q), t = answers[q.id + '_other'];
+      if (oo && typeof t === 'string' && tidy(t) && (Array.isArray(v) ? v.indexOf(oo.id) >= 0 : v === oo.id)) out[q.id + '_other'] = tidy(t);
+    });
+    return out;
+  }
+  function tidy(s, strict) {
+    s = s.replace(/[\u00AD\u200B\u200C\u200E\u200F\u202A-\u202E\u2060-\u206F\uFEFF]/g, '');
+    return (strict ? s.replace(/\u200D/g, '') : s).trim();
+  }
+  function telTidy(s) {
+    s = s.replace(/[０-９＋]/g, function (c) { return String.fromCharCode(c.charCodeAt(0) - 65248); }).replace(/[\s()（）\-‐‑–—−ー－]/g, '');
+    return s.replace(/^\+81\(?0?/, '0');
+  }
+  function isInt(v) { return typeof v === 'number' && isFinite(v) && Math.floor(v) === v; }
+  function badText(t, max, multiline) {
+    if (typeof t !== 'string' || t.length > max) return true;
+    return (multiline ? /[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/ : /[\u0000-\u001F\u007F]/).test(t);
+  }
+  function checkOne(schema, q, a) {
+    var v = a[q.id];
+    if (empty(v)) return q.required ? 'required' : '';
+    switch (q.type) {
+      case 'text': return badText(v, q.maxLen, false) ? 'invalid' : '';
+      case 'longtext': return badText(v, q.maxLen, true) ? 'too_long' : '';
+      case 'email': return (badText(v, q.maxLen, false) || !/^(?!.*\.\.)[A-Za-z0-9_][A-Za-z0-9._%+-]*@([A-Za-z0-9]([A-Za-z0-9-]*[A-Za-z0-9])?\.)+[A-Za-z]{2,}$/.test(v)) ? 'email' : '';
+      case 'tel': return typeof v === 'string' && /^(0[5-9]0\d{8}|0(?![5-9]0)[1-9]\d{8})$/.test(v) ? '' : 'tel';
+      case 'number': return (!isInt(v) || v < q.min || v > q.max) ? 'range' : '';
+      case 'scale':
+        if (q.na && v === q.na.id) return '';
+        return (isInt(v) && v >= 1 && v <= q.labels.length) ? '' : 'invalid';
+      case 'single': case 'select':
+        if (typeof v !== 'string' || !opt(q, v)) return 'invalid';
+        break;
+      case 'primary':
+        return primaryOptions(schema, q, a).some(function (o) { return o.id === v; }) ? '' : 'invalid';
+      case 'multi':
+        if (!Array.isArray(v)) return 'invalid';
+        var seen = {}, ex = false;
+        for (var i = 0; i < v.length; i++) {
+          var o = typeof v[i] === 'string' ? opt(q, v[i]) : null;
+          if (!o || seen['k' + v[i]]) return 'invalid';
+          seen['k' + v[i]] = 1; if (o.exclusive) ex = true;
+        }
+        if (ex && v.length > 1) return 'exclusive';
+        if (q.max && v.length > q.max) return 'max';
+        break;
+      case 'income':
+        if (typeof v !== 'object' || MODES.indexOf(v.mode) < 0) return 'invalid';
+        if (Object.keys(v).some(function (k) { return ['mode', 'amount', 'band'].indexOf(k) < 0; })) return 'invalid';
+        if (v.mode === 'amount') return (has(v, 'band') || !isInt(v.amount) || v.amount < q.min || v.amount > q.max) ? 'range' : '';
+        if (v.mode === 'band') return (has(v, 'amount') || !q.bands.some(function (b) { return b.id === v.band; })) ? 'band' : '';
+        return (has(v, 'amount') || has(v, 'band')) ? 'invalid' : '';
+      default: return 'invalid';
+    }
+    var t = a[q.id + '_other'];
+    if (!empty(t) && badText(t, OTHER_MAX, false)) return 'too_long';
+    return '';
+  }
+  function errors(schema, answers, sectionId) {
+    var a = clean(schema, answers), out = [];
+    list(schema).forEach(function (x) {
+      if (sectionId && x.s.id !== sectionId) return;
+      if (!visible(schema, x.q, x.s, a)) return;
+      var e = checkOne(schema, x.q, a);
+      if (e) out.push({ id: x.q.id, code: e });
+    });
+    return out;
+  }
+  function strictErrors(schema, answers) {
+    if (!answers || typeof answers !== 'object' || Array.isArray(answers)) return [{ id: '', code: 'invalid' }];
+    var out = errors(schema, answers), known = {}, c = clean(schema, answers);
+    list(schema).forEach(function (x) { known[x.q.id] = 1; if (otherOpt(x.q)) known[x.q.id + '_other'] = 1; });
+    Object.keys(answers).forEach(function (k) {
+      if (!has(known, k)) out.push({ id: 'unknown_key', code: 'unknown' });
+      else if (!has(c, k)) out.push({ id: k, code: 'inconsistent' });
+    });
+    return out;
+  }
+  function consentErrors(schema, cons) {
+    var out = [];
+    if (!cons || typeof cons !== 'object') return ['consent'];
+    schema.consents.forEach(function (c) {
+      if (typeof cons[c.id] !== 'boolean' || (c.required && cons[c.id] !== true)) out.push(c.id);
+      if (c.needs && cons[c.id] === true && cons[c.needs] !== true) out.push(c.id);
+    });
+    return out;
+  }
+  function columns(schema) {
+    var out = [];
+    list(schema).forEach(function (x) {
+      var q = x.q, add = function (col, type, values) { out.push({ col: col, qid: q.id, label: q.label, section: x.s.title, type: type, values: values || '' }); };
+      if (q.pii) return;
+      if (q.type === 'multi') q.options.forEach(function (o) { add(q.id + '_' + o.id, 'boolean', o.label); });
+      else if (q.type === 'scale') add(q.id, 'integer', '1〜' + q.labels.length);
+      else if (q.type === 'number') add(q.id, 'integer', q.min + '〜' + q.max + (q.unit || ''));
+      else if (q.type === 'income') {
+        add(q.cols[0], 'number（万円）', q.min + '〜' + q.max);
+        add(q.cols[1], 'enum', '年収帯の id');
+        add(q.cols[2], 'enum', MODES.join(' / '));
+        add(q.cols[3], 'enum', 'salary_gross / business_income');
+      } else if (q.type === 'primary') add(q.id, 'enum', find(schema, q.from).id + ' の選択肢 id');
+      else add(q.id, 'enum', q.options.map(function (o) { return o.id; }).join(' / '));
+    });
+    return out;
+  }
+  function freeColumns(schema) {
+    var out = [];
+    list(schema).forEach(function (x) {
+      if (x.q.type === 'longtext') out.push(x.q.id);
+      if (otherOpt(x.q)) out.push(x.q.id + '_other_text');
+    });
+    return out;
+  }
+  function flatten(schema, answers) {
+    var a = clean(schema, answers), row = {};
+    list(schema).forEach(function (x) {
+      var q = x.q, v = a[q.id];
+      if (q.pii) return;
+      var shown = visible(schema, q, x.s, a);
+      if (q.type === 'primary' && !shown) {
+        var base = find(schema, q.from), only = primaryOptions(schema, q, a);
+        if (only.length === 1) { row[q.id] = only[0].id; return; }
+        row[q.id] = Array.isArray(a[q.from]) ? S.NOT_APPLICABLE : (has(row, base.id + '_' + base.options[0].id) ? row[base.id + '_' + base.options[0].id] : S.SKIPPED);
+        return;
+      }
+      var miss = !shown ? S.HIDDEN : (empty(v) ? S.SKIPPED : null);
+      if (q.type === 'multi') { q.options.forEach(function (o) { row[q.id + '_' + o.id] = miss || v.indexOf(o.id) >= 0; }); return; }
+      if (q.type === 'income') {
+        var st = miss || (v.mode === 'unknown' ? S.UNKNOWN : v.mode === 'prefer_not' ? S.PREFER_NOT : null);
+        row[q.cols[0]] = st || (v.mode === 'amount' ? v.amount : S.NOT_APPLICABLE);
+        row[q.cols[1]] = st || (v.mode === 'band' ? v.band : S.NOT_APPLICABLE);
+        row[q.cols[2]] = miss || v.mode;
+        row[q.cols[3]] = miss || (test(q.altIf, a) ? 'business_income' : 'salary_gross');
+        return;
+      }
+      if (miss) { row[q.id] = miss; return; }
+      if (q.type === 'scale' && q.na && v === q.na.id) { row[q.id] = q.na.status; return; }
+      if (q.type === 'single' || q.type === 'select') { var o = opt(q, v); row[q.id] = o.status || o.id; return; }
+      row[q.id] = v;
+    });
+    return row;
+  }
+  function display(schema, q, a) {
+    var v = a[q.id], s = '';
+    if (empty(v)) return '';
+    if (q.type === 'multi') s = v.map(function (i) { var o = opt(q, i); return o ? o.label : ''; }).filter(String).join('、');
+    else if (q.type === 'scale') s = q.na && v === q.na.id ? q.na.label : (q.labels[v - 1] || '');
+    else if (q.type === 'income') s = v.mode === 'amount' ? (empty(v.amount) ? '' : v.amount + '万円') : v.mode === 'band' ? ((q.bands.filter(function (b) { return b.id === v.band; })[0] || {}).label || '') : v.mode === 'unknown' ? 'わからない' : '答えない';
+    else if (q.type === 'primary') { var p = primaryOptions(schema, q, a).filter(function (o) { return o.id === v; })[0]; s = p ? p.label : ''; }
+    else if (q.type === 'single' || q.type === 'select') { var o2 = opt(q, v); s = o2 ? o2.label : ''; }
+    else s = String(v) + (q.unit || '');
+    var t = a[q.id + '_other'];
+    return t ? s + '（' + t + '）' : s;
+  }
+  return { STATUS: S, OTHER_MAX: OTHER_MAX, list: list, empty: empty, find: find, opt: opt, otherOpt: otherOpt, test: test, primaryOptions: primaryOptions, visible: visible, visibleSections: visibleSections, clean: clean, checkOne: checkOne, errors: errors, strictErrors: strictErrors, consentErrors: consentErrors, columns: columns, freeColumns: freeColumns, flatten: flatten, display: display };
+})();
+(function () {
+  'use strict';
+  var C = SurveyCore, X = SURVEY_SCHEMA, URL_ = 'https://script.google.com/macros/s/AKfycbx_ZzybxGpzX4teB8HLx00tMzwf3peLmmNLc7AfX6l5YiNTHI2ruCxuDS16Q0jMqiv4/exec', MINUTES = '所要時間 約3分（目安）';
+  var STORE = 'rc-pre-survey', TTL = 2 * 3600 * 1000;
+  var app = document.getElementById('app'), bar = document.getElementById('bar'), count = document.getElementById('count'), live = document.getElementById('live');
+  var st = { answers: {}, consents: {}, key: uuid(), started: 0, at: 'start' };
+  var busy = false, done = false, shownErrors = {};
+  function uuid() {
+    if (window.crypto && crypto.randomUUID) return crypto.randomUUID();
+    var b = crypto.getRandomValues(new Uint8Array(16)); b[6] = b[6] & 15 | 64; b[8] = b[8] & 63 | 128;
+    var h = Array.prototype.map.call(b, function (x) { return ('0' + x.toString(16)).slice(-2); }).join('');
+    return h.slice(0, 8) + '-' + h.slice(8, 12) + '-' + h.slice(12, 16) + '-' + h.slice(16, 20) + '-' + h.slice(20);
+  }
+  var NOWBR = { option: 1, title: 1 }, SEG = window.Intl && Intl.Segmenter ? new Intl.Segmenter('ja', { granularity: 'word' }) : null;
+  if (SEG) document.documentElement.classList.add('seg');
+  function chunks(s) {
+    var out = [];
+    Array.from(SEG.segment(s)).forEach(function (x) {
+      var t = x.segment, p = out[out.length - 1], join = false;
+      if (p !== undefined) join = /^[、。，．！？!?」』）)・：:〜～%％ー]/.test(t) || /[「『（(〜～]$/.test(p) || (/[0-9０-９]$/.test(p) && !/^[（「]/.test(t)) ||
+        /^[職中性者的員]$/.test(t) || (/^[ぁ-ゖー]+$/.test(t) && !/[、。！？」）・]$/.test(p) && p.length + t.length <= 14) || /(^|[、。（「・])[おご]$|[不未非再無]$|[0-9](歳|年|月|万)$/.test(p);
+      if (join) out[out.length - 1] = p + t; else out.push(t);
+    });
+    return out;
+  }
+  function sentences(s) { return String(s).replace(/。(?![」』）)]|$)/g, '。\n').split('\n'); }
+  function phrase(e, s) {
+    e.textContent = '';
+    sentences(s).forEach(function (line, n) {
+      if (n) e.appendChild(document.createElement('br'));
+      if (!SEG) { e.appendChild(document.createTextNode(line)); return; }
+      chunks(line).forEach(function (t, i) { if (i) e.appendChild(document.createElement('wbr')); e.appendChild(document.createTextNode(t)); });
+    });
+  }
+  function el(tag, attrs) {
+    var e = document.createElement(tag);
+    Object.keys(attrs || {}).forEach(function (k) {
+      var v = attrs[k];
+      if (k === 'text') { if (NOWBR[tag]) e.textContent = v; else phrase(e, v); }
+      else if (k === 'on') Object.keys(v).forEach(function (n) { e.addEventListener(n, v[n]); });
+      else if (k === 'checked' || k === 'disabled' || k === 'hidden') e[k] = !!v;
+      else if (v !== undefined && v !== null && v !== false) e.setAttribute(k, v === true ? '' : v);
+    });
+    for (var i = 2; i < arguments.length; i++) [].concat(arguments[i]).forEach(function (c) { if (!c) return; if (typeof c === 'string') { var w = document.createElement('span'); phrase(w, c); e.appendChild(w); } else e.appendChild(c); });
+    return e;
+  }
+  function save() {
+    var a = {};
+    C.list(X).forEach(function (x) { if (!x.q.pii && x.q.type !== 'longtext' && st.answers[x.q.id] !== undefined) a[x.q.id] = st.answers[x.q.id]; });
+    try { sessionStorage.setItem(STORE, JSON.stringify({ v: X.version, c: X.consentVersion, t: Date.now(), key: st.key, prev: st.prev, started: st.started, answers: a })); } catch (e) {}
+  }
+  function forget() { try { sessionStorage.removeItem(STORE); } catch (e) {} }
+  function prune() { try { var d = JSON.parse(sessionStorage.getItem(STORE)); if (d && !(Date.now() - d.t < TTL)) forget(); } catch (e) { forget(); } }
+  setInterval(prune, 60000); document.addEventListener('visibilitychange', prune);
+  function restore() {
+    try {
+      var d = JSON.parse(sessionStorage.getItem(STORE));
+      if (!d || d.v !== X.version || d.c !== X.consentVersion || !(Date.now() - d.t < TTL)) { forget(); return false; }
+      st.answers = C.clean(X, Object.assign({}, d.answers)); st.key = d.key; st.prev = d.prev; st.started = d.started;
+      return Object.keys(st.answers).length > 0;
+    } catch (e) { forget(); return false; }
+  }
+  function steps() { return C.visibleSections(X, st.answers).map(function (s) { return s.id; }); }
+  function go(id, replace) {
+    st.at = id; shownErrors = {};
+    try { history[replace ? 'replaceState' : 'pushState']({ at: id }, ''); } catch (e) {}
+    render();
+  }
+  window.addEventListener('popstate', function (e) {
+    if (busy || done) { try { history.pushState({ at: st.at }, ''); } catch (x) {} return; }
+    var to = e.state && e.state.at || 'start';
+    if (to !== 'start' && (steps().indexOf(to) < 0 || !st.consents.consent_service)) to = 'start';
+    st.at = to; shownErrors = {}; render();
+  });
+  window.addEventListener('beforeunload', function (e) { if (!done && st.at !== 'start' && Object.keys(st.answers).length) { e.preventDefault(); e.returnValue = ''; } });
+  function render() {
+    app.textContent = '';
+    var v = el('div', { class: 'view' });
+    ({ start: start, done: finish, fail: fail }[st.at] || section)(v);
+    app.appendChild(v);
+    var ss = steps(), i = ss.indexOf(st.at), n = ss.length;
+    bar.hidden = i < 0; count.textContent = i < 0 ? '' : (i + 1) + ' / ' + n;
+    if (i >= 0) { var p = Math.round((i + 1) / n * 100); bar.firstElementChild.style.width = p + '%'; bar.setAttribute('aria-valuenow', p); bar.setAttribute('aria-valuetext', n + 'のうち' + (i + 1)); }
+    window.scrollTo(0, 0);
+    var h = v.querySelector('h1'); if (h && st.at !== 'start') { h.tabIndex = -1; h.focus({ preventScroll: true }); }
+  }
+  function nav(v, label, fn, cls) {
+    v.appendChild(el('div', { class: 'nav' },
+      el('button', { type: 'button', class: 'btn back', text: '戻る', on: { click: function () { if (!busy) back(); } } }),
+      el('button', { type: 'button', class: 'btn ' + (cls || 'next'), id: 'next', text: label, on: { click: fn } })));
+  }
+  function back() { var ss = steps(), i = ss.indexOf(st.at); go(i > 0 ? ss[i - 1] : 'start'); }
+  function forward() {
+    var ss = steps(), i = ss.indexOf(st.at);
+    if (i === ss.length - 1) { send(); return; }
+    go(ss[i + 1]);
+  }
+  function start(v) {
+    v.appendChild(el('div', { class: 'hero' },
+      el('h1', { text: 'あなたのこれからを、一緒に考えるために。' }),
+      el('p', { class: 'lead', text: '面談の時間を、あなたのために使えるように。今の気持ちを、少しだけ教えてください。' }),
+      el('p', { class: 'lead', text: 'まだ何も決まっていなくても大丈夫です。正解や不正解はありません。' })));
+    var resumed = Object.keys(st.answers).length > 0;
+    v.appendChild(el('p', { class: 'mins', text: MINUTES }));
+    v.appendChild(el('h2', { class: 'useh', text: '回答の取り扱い' }));
+    var use = el('ul', { class: 'use' });
+    ['面談の準備と、面談の前後のご連絡に使います（ご希望の場合は、転職支援にも）', 'お名前と連絡先を外して、サービスの改善や統計、集計の公開にも使います', '見るのは、中島（BEPRIDE代表）と赤嶺（リハノビ代表）です。ご本人の同意なく、求人企業などに渡しません', '保存と表示に、Google と GitHub（米国）のサービスを使います。回答から2年を目安に削除します', 'お断り・開示・訂正・削除は、LINE「リハノビキャリア」のトークで受け付けます', '答えなくても、面談は受けられます'].forEach(function (t) { use.appendChild(el('li', { text: t })); });
+    v.appendChild(use);
+    v.appendChild(el('p', { class: 'agree', id: 'agree' }, '上の内容に同意して進みます。18歳未満の方は、保護者の同意も必要です。'));
+    v.appendChild(el('button', { type: 'button', class: 'btn cta full', text: resumed ? '同意して、続きからはじめる' : '同意して、はじめる', 'aria-describedby': 'agree', on: { click: function () {
+      X.consents.forEach(function (c) { st.consents[c.id] = true; });
+      if (!st.started) st.started = Date.now();
+      go(steps()[0]);
+    } } }));
+    if (resumed) v.appendChild(el('button', { type: 'button', class: 'clear', text: '最初からやり直す', on: { click: function () { forget(); st.answers = {}; st.key = uuid(); st.prev = undefined; st.started = 0; render(); } } }));
+  }
+  var MSG = { required: '入力してください。', email: 'メールアドレスの形を確かめてください。', tel: '電話番号の形を確かめてください。', range: '数字を確かめてください。', band: '範囲を選んでください。', max: '選べる数を超えています。', too_long: '文字数を減らしてください。', exclusive: '組み合わせを確かめてください。', invalid: '入力を確かめてください。' };
+  function msg(q, code) {
+    if (code === 'required' && q.type !== 'text' && q.type !== 'email' && q.type !== 'tel') return q.type === 'multi' ? '1つ以上選んでください。' : '1つ選んでください。';
+    if (code === 'range') return q.min + '〜' + q.max + 'の数字（整数）で入力してください。';
+    return MSG[code] || MSG.invalid;
+  }
+  function section(v) {
+    var s = X.sections.filter(function (x) { return x.id === st.at; })[0];
+    if (!s) { st.at = 'start'; start(v); return; }
+    v.appendChild(el('h1', { text: s.title }));
+    v.appendChild(el('p', { class: 'lead', text: s.lead }));
+    if (s.note) v.appendChild(el('p', { class: 'note', text: s.note }));
+    var sum = el('div', { class: 'sum', role: 'alert', hidden: true }); v.appendChild(sum);
+    var wraps = {};
+    s.questions.forEach(function (q) { wraps[q.id] = { n: build(q), sig: sig(q) }; v.appendChild(wraps[q.id].n); });
+    function sig(q) { return q.type === 'primary' ? C.primaryOptions(X, q, st.answers).map(function (o) { return o.id; }).join() : String(C.test(q.altIf || null, st.answers)); }
+    function refresh() {
+      var a = C.clean(X, st.answers);
+      s.questions.forEach(function (q) {
+        var w = wraps[q.id], k = sig(q);
+        if (w.sig !== k) { if (q.type === 'primary' && a[q.id] === undefined) delete st.answers[q.id]; var n = build(q); v.replaceChild(n, w.n); wraps[q.id] = { n: n, sig: k }; }
+        wraps[q.id].n.hidden = !C.visible(X, q, s, a);
+        if (shownErrors[q.id]) mark(q);
+      });
+      save();
+    }
+    function set(q, val) {
+      if (C.empty(val)) delete st.answers[q.id]; else st.answers[q.id] = val;
+      refresh();
+    }
+    function mark(q) {
+      var n = wraps[q.id].n, code = C.checkOne(X, q, C.clean(X, st.answers)), e = n.querySelector('.e');
+      if (n.hidden) code = '';
+      n.classList.toggle('bad', !!code); e.hidden = !code; phrase(e, code ? msg(q, code) : '');
+      n.querySelectorAll('input,select,textarea').forEach(function (i) { if (code) i.setAttribute('aria-invalid', 'true'); else i.removeAttribute('aria-invalid'); });
+      return code;
+    }
+    function build(q) {
+      var isField = ['text', 'email', 'tel', 'number', 'select', 'longtext'].indexOf(q.type) >= 0, base = 'f-' + q.id, hid = 'h-' + q.id, eid = 'e-' + q.id;
+      var alt = q.altIf && C.test(q.altIf, st.answers), help = alt ? q.altHelp : q.help;
+      var n = el(isField ? 'div' : 'fieldset', { class: 'q', 'data-q': q.id });
+      n.appendChild(el(isField ? 'label' : 'legend', { class: isField ? 'lg' : null, for: isField ? base : null }, q.label, null));
+      if (help) n.appendChild(el('p', { class: 'help', id: hid, text: help }));
+      var desc = (help ? hid + ' ' : '') + eid, v0 = st.answers[q.id];
+      var clr = el('button', { type: 'button', class: 'clear', text: '選択を取り消す', 'aria-label': q.label + 'の選択を取り消す', hidden: true, on: { click: function () {
+        n.querySelectorAll('input').forEach(function (i) { if (i.type === 'radio') i.checked = false; });
+        set(q, null); after(); var f = n.querySelector('input'); if (f) f.focus({ preventScroll: true });
+      } } });
+      var now = null;
+      function after() {
+        var v1 = st.answers[q.id];
+        clr.hidden = q.required || C.empty(v1);
+        if (now) now.textContent = C.empty(v1) ? '' : C.display(X, q, st.answers);
+        otherToggle();
+      }
+      function otherToggle() {
+        var oo = C.otherOpt(q), v1 = st.answers[q.id], ob = n.querySelector('.other'); if (!ob) return;
+        ob.hidden = !(Array.isArray(v1) ? v1.indexOf(oo.id) >= 0 : v1 === oo.id);
+      }
+      if (q.type === 'text' || q.type === 'email' || q.type === 'tel') n.appendChild(el('input', { class: 'tx', id: base, type: q.type, maxlength: q.maxLen, autocomplete: q.autocomplete, value: v0, required: q.required, 'aria-describedby': desc, autocapitalize: q.type === 'email' ? 'none' : null, on: { input: function (e) { set(q, e.target.value); } } }));
+      else if (q.type === 'number') n.appendChild(el('div', { class: 'unit' }, numberInput(base, v0, desc, function (x) { set(q, x); }), el('span', { text: q.unit })));
+      else if (q.type === 'longtext') { var ta = el('textarea', { class: 'tx', id: base, maxlength: q.maxLen, 'aria-describedby': desc, on: { input: function (e) { set(q, e.target.value); } } }); ta.value = v0 || ''; n.appendChild(ta); }
+      else if (q.type === 'select') {
+        var se = el('select', { class: 'tx', id: base, 'aria-describedby': desc, on: { change: function (e) { set(q, e.target.value); } } }, el('option', { value: '', text: '選んでください' }));
+        q.options.forEach(function (o) { se.appendChild(el('option', { value: o.id, text: o.label })); });
+        se.value = v0 || ''; n.appendChild(se);
+      }
+      else if (q.type === 'scale') {
+        var sc = el('div', { class: 'sc' });
+        q.labels.forEach(function (l, i) { sc.appendChild(el('label', { class: 'pt' }, el('input', { type: 'radio', name: base, value: i + 1, 'aria-label': (i + 1) + ' ' + l, checked: v0 === i + 1, 'aria-describedby': eid, on: { change: function () { set(q, i + 1); after(); } } }), el('span', { 'aria-hidden': 'true', text: String(i + 1) }))); });
+        n.appendChild(sc);
+        n.appendChild(el('div', { class: 'ends', 'aria-hidden': 'true' }, el('span', { text: q.labels[0] }), el('span', { text: q.labels[q.labels.length - 1] })));
+        if (q.na) n.appendChild(el('div', { class: 'opts naop' }, choice(q, q.na, base, false, v0 === q.na.id, function () { set(q, q.na.id); after(); })));
+        now = el('p', { class: 'now', 'aria-hidden': 'true' }); n.appendChild(el('div', { class: 'under' }, now, clr));
+      }
+      else if (q.type === 'single' || q.type === 'primary') {
+        groups(q.type === 'primary' ? C.primaryOptions(X, q, st.answers).map(function (o) { return { id: o.id, label: o.label }; }) : q.options, n, q, function (o) { return choice(q, o, base, false, v0 === o.id, function () { set(q, o.id); after(); }); });
+        if (C.otherOpt(q)) n.appendChild(otherBox(q)); n.appendChild(clr);
+      }
+      else if (q.type === 'multi') {
+        var left = q.max ? el('p', { class: 'left', role: 'status' }) : null; if (left) n.appendChild(left);
+        groups(q.options, n, q, function (o) {
+          return choice(q, o, base + '-' + o.id, true, Array.isArray(v0) && v0.indexOf(o.id) >= 0, function (e) {
+            var cur = (st.answers[q.id] || []).slice();
+            if (e.target.checked) cur = o.exclusive ? [o.id] : cur.filter(function (i) { return !C.opt(q, i).exclusive; }).concat([o.id]); else cur = cur.filter(function (i) { return i !== o.id; });
+            cur = q.options.map(function (p) { return p.id; }).filter(function (i) { return cur.indexOf(i) >= 0; });
+            set(q, cur); sync();
+          });
+        });
+        if (C.otherOpt(q)) n.appendChild(otherBox(q));
+        var sync = function () {
+          var cur = st.answers[q.id] || [], full = q.max && cur.length >= q.max, alone = cur.some(function (i) { return C.opt(q, i).exclusive; });
+          n.querySelectorAll('input[type=checkbox]').forEach(function (i) { i.checked = cur.indexOf(i.value) >= 0; i.disabled = !!full && !i.checked && !C.opt(q, i.value).exclusive; });
+          if (left) left.textContent = alone ? 'ほかを選ぶと、切り替わります' : full ? q.max + 'つ選びました。変えるときは、選択を外してください。' : 'あと' + (q.max - cur.length) + 'つ選べます';
+          otherToggle();
+        };
+        sync();
+      }
+      n.appendChild(el('p', { class: 'e', id: eid, hidden: true }));
+      after();
+      return n;
+    }
+    function numberInput(id, v0, desc, fn, label) {
+      return el('input', { class: 'tx', id: id, type: 'text', inputmode: 'numeric', autocomplete: 'off', maxlength: 5, value: typeof v0 === 'number' ? v0 : (v0 || null), 'aria-describedby': desc, 'aria-label': label, on: { input: function (e) {
+        var t = e.target.value.replace(/[０-９]/g, function (c) { return String.fromCharCode(c.charCodeAt(0) - 65248); }).replace(/[,，\s]/g, '');
+        fn(t === '' ? null : /^\d+$/.test(t) ? parseInt(t, 10) : t);
+      } } });
+    }
+    function choice(q, o, name, multi, on, fn) {
+      return el('label', { class: 'op' + (multi ? ' m' : '') }, el('input', { type: multi ? 'checkbox' : 'radio', name: name, value: o.id, checked: on, 'aria-describedby': 'e-' + q.id, on: { change: fn } }), el('span', { class: 'mk' }), el('span', { text: o.label }));
+    }
+    function groups(options, n, q, make) {
+      var g = null, box = null;
+      options.forEach(function (o) {
+        if (!box || (o.group || '') !== g) { g = o.group || ''; if (g) n.appendChild(el('p', { class: 'grp', text: g })); box = el('div', { class: 'opts' + (q.compact ? ' compact' : '') }); n.appendChild(box); }
+        box.appendChild(make(o));
+      });
+    }
+    function otherBox(q) {
+      var id = q.id + '_other';
+      return el('div', { class: 'other', hidden: true }, el('input', { class: 'tx', type: 'text', maxlength: C.OTHER_MAX, value: st.answers[id], autocomplete: 'off', 'aria-label': q.label + '：その他の内容（任意）', placeholder: '内容（任意・個人がわかることは書かない）', on: { input: function (e) { if (e.target.value) st.answers[id] = e.target.value; else delete st.answers[id]; refresh(); } } }));
+    }
+    refresh();
+    var last = steps().indexOf(s.id) === steps().length - 1;
+    if (last) v.appendChild(el('div', { class: 'hp', 'aria-hidden': 'true' }, el('label', {}, 'この欄は空のままにしてください', el('input', { type: 'text', id: 'hp', tabindex: '-1', autocomplete: 'off' }))));
+    nav(v, last ? '送信する' : '次へ', function () {
+      var bad = [];
+      s.questions.forEach(function (q) { if (wraps[q.id].n.hidden) return; shownErrors[q.id] = 1; if (mark(q)) bad.push(q); });
+      sum.hidden = !bad.length;
+      if (!bad.length) { forward(); return; }
+      phrase(sum, bad.length + 'か所、確認してください：' + bad.map(function (q) { return q.label; }).join('、'));
+      var t = wraps[bad[0].id].n; t.scrollIntoView({ block: 'start' });
+      var f = t.querySelector('input,select,textarea'); if (f) f.focus({ preventScroll: true });
+    }, last ? 'cta' : null);
+  }
+  var ERR = {
+    closed: ['ただいま受付を止めています。', '恐れ入りますが、時間をおいてもう一度お試しください。'],
+    rate: ['混み合っています。', '1時間ほどあけて、もう一度送信してください。'],
+    busy: ['混み合っています。', '少し待ってから、もう一度送信してください。'],
+    version: ['ページが新しくなりました。', 'お手数ですが、ページを読み込み直してください。回答は、入れ直しになることがあります。'],
+    too_fast: ['送信できませんでした。', '少し待ってから、もう一度送信してください。'],
+    consent: ['同意の確認が必要です。', 'ページを読み込み直して、もう一度お試しください。'],
+    invalid: ['入力の内容を確かめられませんでした。', '回答に戻って、内容を確かめてください。'],
+    deleted: ['この回答は、削除されています。', 'もう一度お送りいただく場合は、下のボタンを押してください。'],
+    server: ['送信できませんでした。', '回答は、この画面に残っています。少し待ってから、もう一度送信してください。'],
+    network: ['送信できたか、確認できませんでした。', '通信の状態を確かめて、もう一度送信してください。同じ回答が二重に登録されることはありません。']
+  };
+  function utm() {
+    var p = new URLSearchParams(location.search), o = {};
+    ['source', 'medium', 'campaign'].forEach(function (k) { var v = p.get('utm_' + k); if (v && v.length <= 40) o[k] = v; });
+    return o;
+  }
+  function send() {
+    if (busy || done) return;
+    if (!URL_) { st.err = 'closed'; st.at = 'fail'; render(); return; }
+    if (!st.consents.consent_service) { go('start'); return; }
+    var errs = C.errors(X, st.answers);
+    if (errs.length) { var x = C.list(X).filter(function (y) { return y.q.id === errs[0].id; })[0]; go(x.s.id); return; }
+    busy = true;
+    var again = false;
+    var b = document.getElementById('next') || document.getElementById('retry'); if (b) { b.disabled = true; phrase(b, '送信しています…'); }
+    live.textContent = '送信しています';
+    var hp = document.getElementById('hp'); if (hp) st.hp = hp.value;
+    var cons = {}; X.consents.forEach(function (c) { cons[c.id] = st.consents[c.id] === true; });
+    var body = JSON.stringify({ type: X.type, version: X.version, consent_version: X.consentVersion, key: st.key, prev_key: st.prev, hp: st.hp || '', duration_sec: Math.round((Date.now() - st.started) / 1000), consents: cons, answers: C.clean(X, st.answers), utm: utm() });
+    var ac = new AbortController(), tm = setTimeout(function () { ac.abort(); }, 45000);
+    fetch(URL_, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: body, signal: ac.signal, credentials: 'omit', redirect: 'follow' })
+      .then(function (r) { return r.json(); })
+      .then(function (j) {
+        if (j && j.ok === true && typeof j.response_id === 'string') { done = true; forget(); st.at = 'done'; try { history.replaceState({ at: 'done' }, ''); } catch (e) {} }
+        else if (j && j.error === 'conflict' && !st.rekeyed) { st.rekeyed = true; st.prev = st.key; st.key = uuid(); save(); again = true; }
+        else { if (j && j.error === 'deleted') { st.key = uuid(); st.prev = undefined; save(); }
+          st.err = j && ERR[j.error] ? j.error : 'server'; st.at = 'fail'; }
+      }, function () { st.err = 'network'; st.at = 'fail'; })
+      .then(function () { clearTimeout(tm); busy = false; if (again) { send(); return; } st.rekeyed = false; live.textContent = ''; render(); });
+  }
+  function fail(v) {
+    var m = ERR[st.err] || ERR.server;
+    v.appendChild(el('h1', { text: m[0] }));
+    v.appendChild(el('p', { class: 'lead', role: 'alert', text: m[1] }));
+    v.appendChild(el('p', { class: 'note', text: 'この画面を閉じると、お名前と連絡先は消えます。' }));
+    v.appendChild(el('div', { class: 'nav' },
+      el('button', { type: 'button', class: 'btn back', text: '回答に戻る', on: { click: function () { var ss = steps(); if (!busy) go(ss[ss.length - 1]); } } }),
+      st.err === 'version' ? el('button', { type: 'button', class: 'btn cta', text: '読み込み直す', on: { click: function () { location.reload(); } } }) : el('button', { type: 'button', class: 'btn cta', id: 'retry', text: 'もう一度送信する', on: { click: send } })));
+  }
+  function finish(v) {
+    v.appendChild(el('h1', { class: 'thx', text: 'アンケートへのご回答\nありがとうございます！' }));
+    ['ご回答いただいた内容をもとに、あなたの価値観や理想の働き方に寄り添ったキャリア相談をさせていただきます。', '「今の働き方を変えたい」\n「自分にはどんな選択肢があるのだろう」\n「まだ転職するかどうかも決まっていない」', 'そんな状態でも、もちろん大丈夫です。', 'リハノビキャリアは、あなたが自分らしいキャリアを選び、一歩踏み出すきっかけを届けます。', '当日お話しできることを、心より楽しみにしております！', 'リハノビキャリア運営事務局'].forEach(function (t) { v.appendChild(el('p', { class: 'lead', text: t })); });
+    st.answers = {}; st.consents = {};
+  }
+  document.querySelectorAll('.ft p').forEach(function (p) { if (!p.children.length) phrase(p, p.textContent); });
+  restore();
+  try { history.replaceState({ at: 'start' }, ''); } catch (e) {}
+  render();
+})();
+</script>
+</body>
+</html>
