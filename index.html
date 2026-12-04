@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-/shcRp7Nzxpp0+5rrW1/5ozKtrYM6iH8o9MuaOhND60='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data:; connect-src https://script.google.com/macros/s/AKfycbx_ZzybxGpzX4teB8HLx00tMzwf3peLmmNLc7AfX6l5YiNTHI2ruCxuDS16Q0jMqiv4/exec https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-23QhNOFHyAWQln9iesuSuwUYkBGmUKo3YRQuF9oOAI4='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data:; connect-src https://script.google.com/macros/s/AKfycbx_ZzybxGpzX4teB8HLx00tMzwf3peLmmNLc7AfX6l5YiNTHI2ruCxuDS16Q0jMqiv4/exec https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
 <meta name="format-detection" content="telephone=no">
@@ -42,17 +42,16 @@ h1:focus{outline:0}
 .facts dt{font-weight:700;color:var(--deep)}
 .facts dd{margin:0}
 .mins{margin:24px 0 0;font-size:18px;font-weight:900;color:var(--deep)}
-.use{margin:4px 0 0;padding:0;list-style:none;font-size:16px;line-height:1.65}
-.use li{position:relative;padding:3px 0 3px 18px}
-.use li:before{content:"";position:absolute;left:2px;top:.78em;width:7px;height:7px;border-radius:50%;background:var(--green)}
 .agreebox{margin-top:20px}
 .agreebox+.btn{margin-top:16px}
 .terms{margin:14px 0 0;font-size:12px;color:var(--mute);text-align:center}
 .terms summary{display:inline-block;min-height:44px;line-height:44px;cursor:pointer;list-style:none;text-decoration:underline;text-underline-offset:2px}
 .terms summary::-webkit-details-marker{display:none}
-.terms .use{margin:0;font-size:12px;line-height:1.7;text-align:left}
-.terms .use li{padding:0}
-.terms .use li:before{display:none}
+.tbody{text-align:left;font-size:12px;line-height:1.7}
+.tbody h2{margin:4px 0 8px;font-size:13px}
+.tbody h3{margin:12px 0 2px;font-size:12px}
+.tbody p{margin:0 0 4px}
+.tbody ul{margin:0 0 4px;padding-left:1.3em}
 .btn.full{margin-top:12px}
 /* 設問 */
 .q{border:0;margin:0;padding:26px 0 0;min-width:0}
@@ -159,13 +158,39 @@ var SURVEY_SCHEMA = (function () {
   var NOT_STUDENT = { q: 'employment_status', notIn: ['student'] };
   return {
     type: 'pre_interview',
-    version: '1.4.0',
-    consentVersion: '2026-12-04-4',
+    version: '1.4.1',
+    consentVersion: '2026-12-04-5',
     consents: [
       { id: 'consent_service', required: true, label: '面談の準備・実施とご連絡' },
       { id: 'consent_analysis', required: true, label: 'サービスの改善と統計の分析' },
       { id: 'consent_publication', required: true, label: '個人が特定されない集計の公開' },
       { id: 'consent_followup', required: true, label: '面談後の振り返りのご連絡' }
+    ],
+    terms: [
+      '# 利用規約および個人情報の取り扱いについて',
+      'リハノビキャリア（以下「当サービス」）では、ご相談者様一人ひとりに寄り添い、より充実したキャリア相談の機会を提供するため、事前ヒアリングを実施しております。',
+      '## 第1条（個人情報の利用目的）',
+      'ご提供いただいた個人情報および回答内容は、以下の目的で利用いたします。',
+      '- キャリア相談およびキャリア支援サービスの提供',
+      '- ご相談者様のご希望やご状況に応じた情報提供',
+      '- 求人情報の提供および転職支援',
+      '- 面談の日程調整および必要なご連絡',
+      '- 個人を特定できない形式での統計分析およびサービスの品質向上',
+      '## 第2条（個人情報の管理）',
+      '当サービスは、ご提供いただいた個人情報を適切に管理し、漏えい、紛失、不正アクセス等の防止に努めます。',
+      '## 第3条（第三者への提供）',
+      'ご提供いただいた個人情報およびご相談内容については、法令に基づく場合等を除き、ご本人の同意なく第三者へ提供することはございません。',
+      '求人企業等への個人情報の提供が必要となる場合には、事前にご本人の同意を得るものとします。',
+      '## 第4条（守秘義務）',
+      '事前ヒアリングおよびキャリア相談を通じて知り得た個人情報やご相談内容については、適切に取り扱い、ご本人の同意なく勤務先等へ開示することはございません。ただし、法令に基づく場合等を除きます。',
+      '## 第5条（サービスの利用について）',
+      '事前ヒアリングおよび無料キャリア相談へのお申し込みによって、転職活動や有料サービスの利用を強制することはございません。',
+      'ご相談者様ご自身の意思や価値観を尊重し、納得感のあるキャリア選択を支援いたします。',
+      '## 第6条（個人情報の開示・訂正・削除等）',
+      'ご本人から個人情報の開示、訂正、利用停止、削除等のお申し出があった場合には、法令に基づき適切に対応いたします。',
+      '## 第7条（お問い合わせ）',
+      '個人情報の取り扱いに関するお問い合わせは、リハノビキャリア公式LINEまでご連絡ください。',
+      '以上の内容をご確認いただき、ご同意のうえ、事前ヒアリングシートへのご回答をお願いいたします。'
     ],
     sections: [
       { id: 'about', title: 'あなたについて', lead: 'まずは、あなたのことを少し教えてください。', questions: [
@@ -180,7 +205,7 @@ var SURVEY_SCHEMA = (function () {
       ] },
       { id: 'now', title: '今のこと', lead: 'お仕事と、気になっていることを教えてください。', questions: [
         single('workplace_type', '勤務先', '', [o('hospital', '病院'), o('clinic', 'クリニック'), o('home_visit', '訪問リハ・看護'), o('day_service', '通所'), o('residential', '入所施設'), o('company', '一般企業'), o('freelance', '個人事業・フリーランス'), o('other', 'その他')], { compact: true, showIf: WORKING }),
-        single('annual_income_band', 'だいたいの年収（税引き前）', '', [o('b000_300', '300万円未満'), o('b300_350', '300〜350万円'), o('b350_400', '350〜400万円'), o('b400_450', '400〜450万円'), o('b450_500', '450〜500万円'), o('b500_600', '500〜600万円'), o('b600_', '600万円以上'), PREFER_NOT], { compact: true, showIf: WORKING, help: '賞与を含み、副業は除きます。「300〜350」は、300以上350未満です。' }),
+        single('annual_income_band', '年収', '', [o('b000_300', '300万円未満'), o('b300_350', '300〜350万円'), o('b350_400', '350〜400万円'), o('b400_450', '400〜450万円'), o('b450_500', '450〜500万円'), o('b500_600', '500〜600万円'), o('b600_', '600万円以上'), PREFER_NOT], { compact: true, showIf: WORKING, help: '賞与を含み、副業は除きます。' }),
         multi3('concern', '気になっていること', '', [o('salary', '給与・昇給'), o('hours', '休日・労働時間・生活との両立'), o('burden', '体や心の負担'), o('relationships', '職場の人間関係'), o('growth', '成長・専門性'), o('strengths', '強みや、やりたいことがわからない'), o('future', '将来のキャリアの不安'), o('options', '医療以外を含む選択肢を知りたい'), o('none', '特に悩みはない', { exclusive: true })])
       ] },
       { id: 'future', title: 'これからのこと', lead: '今の職場で続けることも、大切な選択肢です。', questions: [
@@ -188,7 +213,7 @@ var SURVEY_SCHEMA = (function () {
         single('career_intention', '転職について', '', [o('not_considering', '今は考えていない'), o('vaguely', '漠然と考えている'), o('gathering', '情報を集めている'), o('considering', '具体的に検討している'), o('active', '転職活動をしている'), PREFER_NOT]),
         { id: 'value', type: 'multi', label: '大切にしたいこと（3つまで）', required: true, max: 3, compact: true, purpose: '', options: [o('income', '収入'), o('stability', '安定'), o('free_time', '休日・自由時間'), o('family', '家族との時間'), o('fulfillment', 'やりがい'), o('growth', '成長・専門性'), o('relationships', '人間関係'), o('flexibility', '働き方の自由'), o('challenge', '新しい挑戦'), o('authenticity', '自分らしさ')] }
       ] },
-      { id: 'self', title: '今の気持ち', lead: '今の気持ちに、最も近いものを選んでください。', note: '点数や診断ではありません。', questions: [
+      { id: 'self', title: '今の気持ち', lead: '今の気持ちに、最も近いものを選んでください。', questions: [
         scale('career_self_awareness', '自分自身の強みを理解している', ''),
         scale('career_clarity', '自分が目指したいキャリアが明確になっている', ''),
         scale('career_options', '自分には複数のキャリアの選択肢があると感じている', ''),
@@ -512,8 +537,14 @@ var SurveyCore = (function () {
     } } });
     ok.addEventListener('change', function () { go1.disabled = !ok.checked; });
     v.appendChild(el('label', { class: 'op m agreebox', for: 'agree-cb' }, ok, el('span', { class: 'mk', 'aria-hidden': 'true' }), el('span', { text: '利用規約に同意します' })));
-    var use = el('ul', { class: 'use' });
-    ['面談の準備と、面談の前後のご連絡に使います（ご希望の場合は、転職支援にも）', 'お名前と連絡先を外して、サービスの改善や統計、集計の公開にも使います', '見るのは、中島（BEPRIDE代表）と赤嶺（リハノビ代表）です。ご本人の同意なく、求人企業などに渡しません', '保存と表示に、Google と GitHub（米国）のサービスを使います。回答から2年を目安に削除します', 'お断り・開示・訂正・削除は、LINE「リハノビキャリア」のトークで受け付けます', '答えなくても、面談は受けられます', '18歳未満の方は、保護者の同意も必要です'].forEach(function (t) { use.appendChild(el('li', { text: t })); });
+    var use = el('div', { class: 'tbody' }), ul = null;
+    X.terms.forEach(function (t) {
+      if (t.indexOf('- ') === 0) { if (!ul) { ul = el('ul'); use.appendChild(ul); } ul.appendChild(el('li', { text: t.slice(2) })); return; }
+      ul = null;
+      if (t.indexOf('# ') === 0) use.appendChild(el('h2', { text: t.slice(2) }));
+      else if (t.indexOf('## ') === 0) use.appendChild(el('h3', { text: t.slice(3) }));
+      else use.appendChild(el('p', { text: t }));
+    });
     v.appendChild(go1);
     v.appendChild(el('details', { class: 'terms' }, el('summary', { text: '利用規約' }), use));
     if (resumed) v.appendChild(el('button', { type: 'button', class: 'clear', text: '最初からやり直す', on: { click: function () { forget(); st.answers = {}; st.key = uuid(); st.prev = undefined; st.started = 0; render(); } } }));
