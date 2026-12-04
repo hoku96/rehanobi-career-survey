@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-1C8bsWA8diqzVLS+WX9BgMtnqExTVvQPKY9mvHlHAd0='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data:; connect-src https://script.google.com/macros/s/AKfycbx_ZzybxGpzX4teB8HLx00tMzwf3peLmmNLc7AfX6l5YiNTHI2ruCxuDS16Q0jMqiv4/exec https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-TYpm3+fInRAjtv2XeB8JttcjbiCQ+Ur2UaAtQTaZuhk='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data:; connect-src https://script.google.com/macros/s/AKfycbx_ZzybxGpzX4teB8HLx00tMzwf3peLmmNLc7AfX6l5YiNTHI2ruCxuDS16Q0jMqiv4/exec https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
 <meta name="format-detection" content="telephone=no">
-<title>キャリア面談の事前アンケート｜リハノビキャリア</title>
+<title>キャリア面談の事前ヒアリングシート｜リハノビキャリア</title>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&amp;display=swap">
 <style>
@@ -701,7 +701,7 @@ var SurveyCore = (function () {
   function who() { var n = String(st.answers.name || '').trim().replace(/\s*(さん|様|さま|殿)$/, ''); return n ? n.replace(/[\s　]+/g, '\u00a0') + 'さん' : 'あなた'; }
   function finish(v) {
     var w = who();
-    v.appendChild(el('h1', { class: 'thx', text: (w === 'あなた' ? '' : w + '、\n') + 'アンケートへのご回答\nありがとうございます！' }));
+    v.appendChild(el('h1', { class: 'thx', text: (w === 'あなた' ? '' : w + '、\n') + 'ヒアリングシートへのご回答\nありがとうございます！' }));
     ['ご回答いただいた内容をもとに、あなたの価値観や理想の働き方に寄り添ったキャリア相談をさせていただきます。'.replace('あなた', function () { return w; }), '「今の働き方を変えたい」\n「自分にはどんな選択肢があるのだろう」\n「まだ転職するかどうかも決まっていない」', 'そんな状態でも、もちろん大丈夫です。', 'リハノビキャリアは、' + (w === 'あなた' ? 'あなた' : w) + 'が自分らしいキャリアを選び、一歩踏み出すきっかけを届けます。', '当日お話しできることを、心より楽しみにしております！', 'リハノビキャリア運営事務局'].forEach(function (t) { v.appendChild(el('p', { class: 'lead', text: t })); });
     st.answers = {}; st.consents = {};
   }
