@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-TYpm3+fInRAjtv2XeB8JttcjbiCQ+Ur2UaAtQTaZuhk='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data:; connect-src https://script.google.com/macros/s/AKfycbx_ZzybxGpzX4teB8HLx00tMzwf3peLmmNLc7AfX6l5YiNTHI2ruCxuDS16Q0jMqiv4/exec https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-/shcRp7Nzxpp0+5rrW1/5ozKtrYM6iH8o9MuaOhND60='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data:; connect-src https://script.google.com/macros/s/AKfycbx_ZzybxGpzX4teB8HLx00tMzwf3peLmmNLc7AfX6l5YiNTHI2ruCxuDS16Q0jMqiv4/exec https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
 <meta name="format-detection" content="telephone=no">
@@ -42,11 +42,17 @@ h1:focus{outline:0}
 .facts dt{font-weight:700;color:var(--deep)}
 .facts dd{margin:0}
 .mins{margin:24px 0 0;font-size:18px;font-weight:900;color:var(--deep)}
-.useh{margin:16px 0 0;font-size:18px}
 .use{margin:4px 0 0;padding:0;list-style:none;font-size:16px;line-height:1.65}
 .use li{position:relative;padding:3px 0 3px 18px}
 .use li:before{content:"";position:absolute;left:2px;top:.78em;width:7px;height:7px;border-radius:50%;background:var(--green)}
-.agree{margin:20px 0 0;font-size:16px;color:var(--mute)}
+.agreebox{margin-top:20px}
+.agreebox+.btn{margin-top:16px}
+.terms{margin:14px 0 0;font-size:12px;color:var(--mute);text-align:center}
+.terms summary{display:inline-block;min-height:44px;line-height:44px;cursor:pointer;list-style:none;text-decoration:underline;text-underline-offset:2px}
+.terms summary::-webkit-details-marker{display:none}
+.terms .use{margin:0;font-size:12px;line-height:1.7;text-align:left}
+.terms .use li{padding:0}
+.terms .use li:before{display:none}
 .btn.full{margin-top:12px}
 /* 設問 */
 .q{border:0;margin:0;padding:26px 0 0;min-width:0}
@@ -122,9 +128,6 @@ select.tx{appearance:auto}
 .cta:active{transform:translateY(3px);box-shadow:0 1px var(--amber-d)}
 .btn:disabled{opacity:.6;cursor:default;box-shadow:none}
 .full{width:100%;margin-top:32px}
-.ft{max-width:560px;margin:0 auto;padding:22px 20px 30px;background:var(--navy);color:#c3cfdd;text-align:center;font-size:14px}
-.ft p{margin:0}
-.ft a{display:inline-block;min-height:44px;line-height:44px;margin:0 10px;color:#fff}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 @media (max-width:359px){.opts.compact{grid-template-columns:1fr}.in,.view{padding-left:16px;padding-right:16px}.hero{margin-left:-16px;margin-right:-16px;padding-left:16px;padding-right:16px}}
 @media (min-width:768px){.view{padding:48px 44px 64px}.hero{margin:-48px -44px 0;padding:64px 44px 48px}.in{padding-left:44px;padding-right:44px}}
@@ -141,9 +144,6 @@ select.tx{appearance:auto}
   <div class="bar" id="bar" role="progressbar" aria-label="回答の進み具合" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" hidden><i></i></div>
 </header>
 <main class="lp" id="app"><noscript><p class="pad">このページを使うには、ブラウザの設定で JavaScript を有効にしてください。</p></noscript></main>
-<footer class="ft">
-  <p>運営：株式会社BEPRIDE</p>
-</footer>
 <div class="sr" id="live" aria-live="polite"></div>
 <script>
 
@@ -155,11 +155,12 @@ var SURVEY_SCHEMA = (function () {
   function single(id, label, purpose, options, extra) { var q = { id: id, type: 'single', label: label, required: true, purpose: purpose, options: options }; Object.keys(extra || {}).forEach(function (k) { q[k] = extra[k]; }); return q; }
   function multi3(id, label, purpose, options, extra) { var q = single(id, label + '（3つまで）', purpose, options, extra); q.type = 'multi'; q.max = 3; return q; }
   var WORKING = { q: 'employment_status', in: ['working', 'on_leave'] };
+  var PREFS = ['北海道','青森県','岩手県','宮城県','秋田県','山形県','福島県','茨城県','栃木県','群馬県','埼玉県','千葉県','東京都','神奈川県','新潟県','富山県','石川県','福井県','山梨県','長野県','岐阜県','静岡県','愛知県','三重県','滋賀県','京都府','大阪府','兵庫県','奈良県','和歌山県','鳥取県','島根県','岡山県','広島県','山口県','徳島県','香川県','愛媛県','高知県','福岡県','佐賀県','長崎県','熊本県','大分県','宮崎県','鹿児島県','沖縄県'];
   var NOT_STUDENT = { q: 'employment_status', notIn: ['student'] };
   return {
     type: 'pre_interview',
-    version: '1.3.0',
-    consentVersion: '2026-12-01-3',
+    version: '1.4.0',
+    consentVersion: '2026-12-04-4',
     consents: [
       { id: 'consent_service', required: true, label: '面談の準備・実施とご連絡' },
       { id: 'consent_analysis', required: true, label: 'サービスの改善と統計の分析' },
@@ -169,12 +170,13 @@ var SURVEY_SCHEMA = (function () {
     sections: [
       { id: 'about', title: 'あなたについて', lead: 'まずは、あなたのことを少し教えてください。', questions: [
         { id: 'name', type: 'text', label: 'お名前', required: true, maxLen: 40, pii: true, autocomplete: 'name', purpose: '' },
-        { id: 'phone', type: 'tel', label: '電話番号（任意）', help: '入れなくても大丈夫です。面談の日に連絡がつかないときに使うことがあります。', required: false, maxLen: 30, pii: true, autocomplete: 'tel', purpose: '' },
-        { id: 'email', type: 'email', label: 'メールアドレス', help: '面談のご予約に使ったものと同じにしてください。', required: true, maxLen: 120, pii: true, autocomplete: 'email', purpose: '' },
-        single('profession_primary', '職種', '', [o('pt', '理学療法士'), o('ot', '作業療法士'), o('st', '言語聴覚士'), o('nurse', '看護師'), o('other_medical', 'その他の医療・福祉職'), o('non_medical', 'それ以外')], { compact: true, help: '学生の方は、目指している職種を選んでください。' }),
-        single('employment_status', '現在の状況', '', [o('working', '就業中'), o('on_leave', '休職・休業中'), o('unemployed', '離職中'), o('student', '学生')], { compact: true }),
         single('age_band', '年齢', '', [o('a24', '24歳以下'), o('a25_29', '25〜29歳'), o('a30_34', '30〜34歳'), o('a35_39', '35〜39歳'), o('a40_49', '40代'), o('a50', '50歳以上')], { compact: true }),
-        single('experience_band', '実際に働いた年数', '', [o('y0_2', '3年未満'), o('y3_5', '3〜5年'), o('y6_9', '6〜9年'), o('y10', '10年以上')], { compact: true, showIf: NOT_STUDENT })
+        { id: 'prefecture', type: 'select', label: 'お住まいの都道府県', required: true, purpose: '', options: PREFS.map(function (p, i) { return o('p' + ('0' + (i + 1)).slice(-2), p); }).concat([o('overseas', '海外'), PREFER_NOT]) },
+        single('profession_primary', '職種', '', [o('pt', '理学療法士'), o('ot', '作業療法士'), o('st', '言語聴覚士'), o('nurse', '看護師'), o('other_medical', 'その他の医療・福祉職'), o('non_medical', 'それ以外')], { compact: true, help: '学生の方は、目指している職種を選んでください。' }),
+        single('employment_status', '現在の就業状況', '', [o('working', '就業中'), o('on_leave', '休職・休業中'), o('unemployed', '離職中'), o('student', '学生')], { compact: true }),
+        single('experience_band', '実務経験年数', '', [o('y0_2', '3年未満'), o('y3_5', '3〜5年'), o('y6_9', '6〜9年'), o('y10', '10年以上')], { compact: true, showIf: NOT_STUDENT }),
+        { id: 'email', type: 'email', label: 'メールアドレス', help: '面談のご予約に使ったものと同じにしてください。', required: true, maxLen: 120, pii: true, autocomplete: 'email', purpose: '' },
+        { id: 'phone', type: 'tel', label: '電話番号（任意）', help: '入れなくても大丈夫です。面談の日に連絡がつかないときに使うことがあります。', required: false, maxLen: 30, pii: true, autocomplete: 'tel', purpose: '' }
       ] },
       { id: 'now', title: '今のこと', lead: 'お仕事と、気になっていることを教えてください。', questions: [
         single('workplace_type', '勤務先', '', [o('hospital', '病院'), o('clinic', 'クリニック'), o('home_visit', '訪問リハ・看護'), o('day_service', '通所'), o('residential', '入所施設'), o('company', '一般企業'), o('freelance', '個人事業・フリーランス'), o('other', 'その他')], { compact: true, showIf: WORKING }),
@@ -501,16 +503,19 @@ var SurveyCore = (function () {
       el('p', { class: 'lead', text: 'まだ何も決まっていなくても大丈夫です。正解や不正解はありません。' })));
     var resumed = Object.keys(st.answers).length > 0;
     v.appendChild(el('p', { class: 'mins', text: MINUTES }));
-    v.appendChild(el('h2', { class: 'useh', text: '回答の取り扱い' }));
-    var use = el('ul', { class: 'use' });
-    ['面談の準備と、面談の前後のご連絡に使います（ご希望の場合は、転職支援にも）', 'お名前と連絡先を外して、サービスの改善や統計、集計の公開にも使います', '見るのは、中島（BEPRIDE代表）と赤嶺（リハノビ代表）です。ご本人の同意なく、求人企業などに渡しません', '保存と表示に、Google と GitHub（米国）のサービスを使います。回答から2年を目安に削除します', 'お断り・開示・訂正・削除は、LINE「リハノビキャリア」のトークで受け付けます', '答えなくても、面談は受けられます'].forEach(function (t) { use.appendChild(el('li', { text: t })); });
-    v.appendChild(use);
-    v.appendChild(el('p', { class: 'agree', id: 'agree' }, '上の内容に同意して進みます。18歳未満の方は、保護者の同意も必要です。'));
-    v.appendChild(el('button', { type: 'button', class: 'btn cta full', text: resumed ? '同意して、続きからはじめる' : '同意して、はじめる', 'aria-describedby': 'agree', on: { click: function () {
+    var ok = el('input', { type: 'checkbox', id: 'agree-cb' });
+    var go1 = el('button', { type: 'button', class: 'btn cta full', text: resumed ? '続きからはじめる' : 'はじめる', disabled: true, on: { click: function () {
+      if (!ok.checked) return;
       X.consents.forEach(function (c) { st.consents[c.id] = true; });
       if (!st.started) st.started = Date.now();
       go(steps()[0]);
-    } } }));
+    } } });
+    ok.addEventListener('change', function () { go1.disabled = !ok.checked; });
+    v.appendChild(el('label', { class: 'op m agreebox', for: 'agree-cb' }, ok, el('span', { class: 'mk', 'aria-hidden': 'true' }), el('span', { text: '利用規約に同意します' })));
+    var use = el('ul', { class: 'use' });
+    ['面談の準備と、面談の前後のご連絡に使います（ご希望の場合は、転職支援にも）', 'お名前と連絡先を外して、サービスの改善や統計、集計の公開にも使います', '見るのは、中島（BEPRIDE代表）と赤嶺（リハノビ代表）です。ご本人の同意なく、求人企業などに渡しません', '保存と表示に、Google と GitHub（米国）のサービスを使います。回答から2年を目安に削除します', 'お断り・開示・訂正・削除は、LINE「リハノビキャリア」のトークで受け付けます', '答えなくても、面談は受けられます', '18歳未満の方は、保護者の同意も必要です'].forEach(function (t) { use.appendChild(el('li', { text: t })); });
+    v.appendChild(go1);
+    v.appendChild(el('details', { class: 'terms' }, el('summary', { text: '利用規約' }), use));
     if (resumed) v.appendChild(el('button', { type: 'button', class: 'clear', text: '最初からやり直す', on: { click: function () { forget(); st.answers = {}; st.key = uuid(); st.prev = undefined; st.started = 0; render(); } } }));
   }
   var MSG = { required: '入力してください。', email: 'メールアドレスの形を確かめてください。', tel: '電話番号の形を確かめてください。', range: '数字を確かめてください。', band: '範囲を選んでください。', max: '選べる数を超えています。', too_long: '文字数を減らしてください。', exclusive: '組み合わせを確かめてください。', invalid: '入力を確かめてください。' };
@@ -705,7 +710,6 @@ var SurveyCore = (function () {
     ['ご回答いただいた内容をもとに、あなたの価値観や理想の働き方に寄り添ったキャリア相談をさせていただきます。'.replace('あなた', function () { return w; }), '「今の働き方を変えたい」\n「自分にはどんな選択肢があるのだろう」\n「まだ転職するかどうかも決まっていない」', 'そんな状態でも、もちろん大丈夫です。', 'リハノビキャリアは、' + (w === 'あなた' ? 'あなた' : w) + 'が自分らしいキャリアを選び、一歩踏み出すきっかけを届けます。', '当日お話しできることを、心より楽しみにしております！', 'リハノビキャリア運営事務局'].forEach(function (t) { v.appendChild(el('p', { class: 'lead', text: t })); });
     st.answers = {}; st.consents = {};
   }
-  document.querySelectorAll('.ft p').forEach(function (p) { if (!p.children.length) phrase(p, p.textContent); });
   restore();
   try { history.replaceState({ at: 'start' }, ''); } catch (e) {}
   render();
